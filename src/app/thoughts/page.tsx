@@ -7,15 +7,16 @@ export const metadata: Metadata = { title: "thoughts" };
 export default function Thoughts() {
   const posts = getPosts();
   return (
-    <main id="main" className="k-main k-page k-fixed">
-      <h1 className="k-title">~/thoughts</h1>
+    <main id="main" className="k-main">
+      <section className="k-section">
+      <h1 className="k-title">thoughts</h1>
       <p className="k-lede">
-        {posts.length ? "things i wrote, newest first." : "i'll write here when i have something worth saying. nothing published yet."}
+        {posts.length ? "things i had opinions about." : "i'll write here when i have something worth saying. nothing published yet."}
       </p>
 
-      <div className="k-scroll" tabIndex={0} aria-label="Thoughts">
+      <div>
         {posts.length > 0 && (
-          <ul className="k-list k-plain">
+          <ul className="k-list">
             {posts.map((p) => (
               <li key={p.slug}>
                 <p className="k-meta">
@@ -31,6 +32,7 @@ export default function Thoughts() {
           </ul>
         )}
       </div>
+      </section>
     </main>
   );
 }

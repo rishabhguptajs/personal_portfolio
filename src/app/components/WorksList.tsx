@@ -1,16 +1,39 @@
 "use client";
 import { useState } from "react";
-import { projects, funProjects } from "../constants/data";
+import { projects } from "../constants/data";
 import { ext } from "../constants/site";
 
-const SIDE = "side quests";
 const types = Array.from(new Set(projects.map((p) => p.type)));
-const filters = ["all", ...types, SIDE];
+const filters = ["all", ...types];
+const FIRST = 6;
+
+// little pixel figures for the first few specimens; the rest share a plain one
+const FIGURES: Record<string, string[]> = {
+  Sparebar: ["..ppp..", "..ppp..", "...p...", ".ggggg.", "ggggggg", "ggggggg"],
+  Recall: ["..ggg....", ".g...g...", "g.....g..", "g.....g..", ".g...g...", "..gggkk..", ".......kk"],
+  slm: ["p.......", ".p......", "..p.....", "...p....", "gggggggg"],
+  Earshot: ["gggggggg", "g......g", "g.k....g", "g..k...g", "g.k..kkg", "g......g", "gggggggg"],
+  PaisaTrack: ["..yyyy..", ".yykkyy.", "yyykyyyy", "yykkkyyy", "yyykyyyy", ".ykkkyy.", "..yyyy.."],
+  toolharness: [".......g", "......gg", "g....gg.", "gg..gg..", ".gggg...", "..gg...."],
+};
+const PLAIN = ["kkkkk..", "k...kk.", "k.g..k.", "k....k.", "k.gg.k.", "kkkkkk."];
+const INK: Record<string, string> = { g: "var(--green)", p: "#e9849e", k: "var(--ink)", y: "#e8b93a" };
+
+function Figure({ art }: { art: string[] }) {
+  return (
+    <svg className="k-figure" viewBox={`0 0 ${art[0].length} ${art.length}`} height={art.length * 7} aria-hidden="true">
+      {art.flatMap((row, y) =>
+        row.split("").map((c, x) => (INK[c] ? <rect key={`${x}-${y}`} x={x} y={y} width="0.86" height="0.86" fill={INK[c]} /> : null)),
+      )}
+    </svg>
+  );
+}
 
 export default function WorksList() {
   const [filter, setFilter] = useState("all");
-  const shown = projects.filter((p) => filter === "all" || p.type === filter);
-  const showSide = filter === "all" || filter === SIDE;
+  const [all, setAll] = useState(false);
+  const matching = projects.filter((p) => filter === "all" || p.type === filter);
+  const shown = filter === "all" && !all ? matching.slice(0, FIRST) : matching;
 
   return (
     <>
@@ -22,67 +45,44 @@ export default function WorksList() {
         ))}
       </div>
 
-      <div className="k-scroll" tabIndex={0} aria-label="Works list">
-        {shown.length > 0 && (
-          <ol className="k-list">
-            {shown.map((p, i) => (
-              <li key={p.id} id={p.id}>
-                <details>
-                  <summary>
-                    <span className="k-num">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="k-row-name">{p.name}</span>
-                    <span className="k-row-sum">{p.summary}</span>
-                    <span className="k-tag">{p.type.toLowerCase()}</span>
-                  </summary>
-                  <div className="k-detail">
-                    <p>{p.desc}</p>
-                    <p className="k-meta">
-                      {p.tech.join(" / ").toLowerCase()} · {p.status.toLowerCase()}
-                    </p>
-                    <p className="k-meta k-gap">
-                      {p.live && (
-                        <a href={p.live} {...ext}>
-                          live ↗
-                        </a>
-                      )}
-                      {p.github && (
-                        <a href={p.github} {...ext}>
-                          code ↗
-                        </a>
-                      )}
-                    </p>
-                  </div>
-                </details>
-              </li>
-            ))}
-          </ol>
-        )}
+      <ol className="k-cards">
+        {shown.map((p, i) => (
+          <li key={p.id} id={p.id} className="k-card">
+            <p className="k-card-head">
+              <span>specimen no. {String(i + 1).padStart(2, "0")}</span>
+              <span>{p.type.toLowerCase()}</span>
+            </p>
+            <Figure art={FIGURES[p.name] ?? PLAIN} />
+            <h3 className="k-name-hand">{p.name}</h3>
+            <p>{p.summary}</p>
+            <details>
+              <summary>more notes</summary>
+              <p>{p.desc}</p>
+              <p className="k-meta">
+                {p.tech.join(" / ").toLowerCase()} · {p.status.toLowerCase()}
+              </p>
+            </details>
+            <p className="k-gap">
+              {p.live && (
+                <a href={p.live} {...ext}>
+                  live ↗
+                </a>
+              )}
+              {p.github && (
+                <a href={p.github} {...ext}>
+                  code ↗
+                </a>
+              )}
+            </p>
+          </li>
+        ))}
+      </ol>
 
-        {showSide && (
-          <>
-            <h2 className="k-h2">side quests</h2>
-            <p className="k-lede">stuff i built because i was curious.</p>
-            <ul className="k-list k-plain">
-              {funProjects.map((p) => (
-                <li key={p.name}>
-                  <a href={p.github} {...ext}>
-                    {p.name}
-                  </a>
-                  <p>{p.desc}</p>
-                  <p className="k-meta k-gap">
-                    <span>{p.tech.join(" / ").toLowerCase()}</span>
-                    {p.live && (
-                      <a href={p.live} {...ext}>
-                        live ↗
-                      </a>
-                    )}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </div>
+      {filter === "all" && matching.length > FIRST && (
+        <button type="button" className="k-more" aria-expanded={all} onClick={() => setAll(!all)}>
+          {all ? "show fewer" : `show all ${matching.length}`}
+        </button>
+      )}
     </>
   );
 }
