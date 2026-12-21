@@ -26,25 +26,25 @@ export default function ContactForm() {
   return (
     <form onSubmit={submit} className="k-form">
       <label htmlFor="email">your email</label>
-      <input id="email" name="email" type="email" autoComplete="email" required placeholder="you@somewhere.good" />
-      <label htmlFor="message">what are you thinking?</label>
+      <input id="email" name="email" type="email" autoComplete="email" required placeholder="you@wherever.com" />
+      <label htmlFor="message">what&apos;s up?</label>
       <textarea
         id="message"
         name="message"
         required
         minLength={10}
         rows={5}
-        placeholder="tell me what's on your mind"
+        placeholder="go on, tell me"
       />
       <input type="text" name="_honey" className="k-hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <button type="submit" disabled={status === "sending"}>
         {status === "sending" ? "sending…" : "send it ↗"}
       </button>
       <p role="status" className="k-meta">
-        {status === "success" && "sent. thanks, i'll get back to you."}
+        {status === "success" && "sent. thanks, i'll get back to you soon."}
         {status === "error" && (
           <>
-            that didn&apos;t go through. your message is still here. try again, or{" "}
+            ugh, that didn&apos;t go through. your message is still here. try again, or{" "}
             <a href="mailto:rishabhgupta4523@gmail.com">email me directly</a>.
           </>
         )}

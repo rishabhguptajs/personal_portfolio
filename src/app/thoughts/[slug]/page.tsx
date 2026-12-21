@@ -18,7 +18,7 @@ export default function Post({ params }: { params: { slug: string } }) {
   const post = getPost(params.slug);
   if (!post) notFound();
   return (
-    <main id="main" className="k-main k-page k-fixed k-wide">
+    <main id="main" className="k-main k-page">
       <p className="k-meta">
         <Link href="/thoughts">← thoughts</Link>
       </p>
@@ -27,7 +27,7 @@ export default function Post({ params }: { params: { slug: string } }) {
         {post.date}
         {post.draft ? " · draft, only visible locally" : ""}
       </p>
-      <div className="k-scroll k-post" tabIndex={0} aria-label={post.title} dangerouslySetInnerHTML={{ __html: post.html }} />
+      <div className="k-post" dangerouslySetInnerHTML={{ __html: post.html }} />
     </main>
   );
 }

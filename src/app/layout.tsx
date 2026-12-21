@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono } from "next/font/google";
-import Keeda from "./components/Keeda";
+import { Caveat, Courier_Prime } from "next/font/google";
 import SiteNav from "./components/SiteNav";
 import "./globals.css";
 
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--mono" });
+const mono = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], variable: "--mono" });
+const hand = Caveat({ subsets: ["latin"], weight: ["700"], variable: "--hand" });
 
 export const metadata: Metadata = {
   title: { default: "rishabh", template: "%s · rishabh" },
   description:
-    "full stack dev from shahjahanpur, india. i build agents and apps, and i'm also daldalikeeda.",
+    "full stack dev from shahjahanpur, india. i build ai agents and apps.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={mono.variable} suppressHydrationWarning>
+    <html lang="en" className={`${mono.variable} ${hand.variable}`} suppressHydrationWarning>
       <head>
         {/* pick day/night before first paint: saved choice, else day */}
         <script
@@ -27,8 +27,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="k-skip">
           Skip to content
         </a>
-        {/* The keeda lives in the layout, so it keeps crawling across pages */}
-        <Keeda />
         <SiteNav />
         {children}
       </body>
