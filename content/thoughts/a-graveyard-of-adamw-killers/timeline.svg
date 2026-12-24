@@ -1,0 +1,22 @@
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="120" x2="690" y2="120" class="ln"/>
+  <circle cx="60" cy="120" r="7" class="di"/><circle cx="180" cy="120" r="7" class="di"/><circle cx="300" cy="120" r="7" class="di"/>
+  <circle cx="420" cy="120" r="7" class="dg"/><circle cx="540" cy="120" r="7" class="dg"/><circle cx="660" cy="120" r="7" class="dg"/>
+  <g font-size="17" text-anchor="middle">
+    <text x="60" y="92" class="ink">sgd</text><text x="180" y="92" class="ink">adam</text><text x="300" y="92" class="ink">adamw</text>
+    <text x="420" y="92" class="grn">muon</text><text x="540" y="92" class="grn">moonlight</text><text x="660" y="92" class="grn">kimi k2</text>
+  </g>
+  <g font-size="13" text-anchor="middle" class="fnt">
+    <text x="60" y="68">decades ago</text><text x="180" y="68">2014</text><text x="300" y="68">2017</text>
+    <text x="420" y="68">2024</text><text x="540" y="68">feb 2025</text><text x="660" y="68">jul 2025</text>
+  </g>
+  <g font-size="13" text-anchor="middle" class="mut">
+    <text x="60" y="152">same step</text><text x="60" y="169">for everyone</text>
+    <text x="180" y="152">a step size</text><text x="180" y="169">per weight</text>
+    <text x="300" y="152">weight decay</text><text x="300" y="169">done right</text>
+    <text x="420" y="152">treats weights</text><text x="420" y="169">as a matrix</text>
+    <text x="540" y="152">muon made</text><text x="540" y="169">to scale</text>
+    <text x="660" y="152">a trillion</text><text x="660" y="169">parameters</text>
+  </g>
+  <text x="360" y="228" font-size="13" text-anchor="middle" class="fnt">not to scale. the seven years after adamw are mostly the graveyard.</text>
+</svg>

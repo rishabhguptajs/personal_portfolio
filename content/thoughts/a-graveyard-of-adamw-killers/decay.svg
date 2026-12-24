@@ -1,0 +1,22 @@
+<svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="gk2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" class="arh"/></marker></defs>
+  <text x="20" y="28" font-size="15" class="ink">adam with the usual decay</text>
+  <rect x="20" y="46" width="130" height="50" rx="10" class="bx"/><text x="85" y="76" font-size="14" text-anchor="middle" class="ink">gradient</text>
+  <text x="166" y="77" font-size="18" text-anchor="middle" class="mut">+</text>
+  <rect x="182" y="46" width="130" height="50" rx="10" class="bxg"/><text x="247" y="76" font-size="14" text-anchor="middle" class="ink">decay</text>
+  <line x1="312" y1="71" x2="352" y2="71" class="ln" marker-end="url(#gk2)"/>
+  <rect x="356" y="46" width="170" height="50" rx="10" class="bxi"/><text x="441" y="76" font-size="14" text-anchor="middle" class="ink">adam's rescaling</text>
+  <line x1="526" y1="71" x2="566" y2="71" class="ln" marker-end="url(#gk2)"/>
+  <rect x="570" y="46" width="130" height="50" rx="10" class="bx"/><text x="635" y="76" font-size="14" text-anchor="middle" class="ink">weights</text>
+  <text x="441" y="116" font-size="13" text-anchor="middle" class="mut">the decay gets rescaled too, by accident</text>
+  <line x1="20" y1="134" x2="700" y2="134" class="grid"/>
+  <text x="20" y="162" font-size="15" class="ink">adamw</text>
+  <rect x="182" y="174" width="130" height="40" rx="10" class="bx"/><text x="247" y="199" font-size="14" text-anchor="middle" class="ink">gradient</text>
+  <line x1="312" y1="194" x2="352" y2="194" class="ln" marker-end="url(#gk2)"/>
+  <rect x="356" y="174" width="170" height="40" rx="10" class="bxi"/><text x="441" y="199" font-size="14" text-anchor="middle" class="ink">adam's rescaling</text>
+  <line x1="526" y1="194" x2="566" y2="194" class="ln" marker-end="url(#gk2)"/>
+  <rect x="570" y="174" width="130" height="40" rx="10" class="bx"/><text x="635" y="199" font-size="14" text-anchor="middle" class="ink">weights</text>
+  <rect x="182" y="224" width="130" height="38" rx="10" class="bxg"/><text x="247" y="248" font-size="14" text-anchor="middle" class="ink">decay</text>
+  <path d="M312 243 H635 V218" class="ln" marker-end="url(#gk2)"/>
+  <text x="470" y="236" font-size="13" text-anchor="middle" class="grn">goes around</text>
+</svg>

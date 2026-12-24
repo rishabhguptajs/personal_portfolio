@@ -1,0 +1,15 @@
+<svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg">
+  <text x="20" y="26" font-size="15" class="ink">sgd: one step size</text><text x="390" y="26" font-size="15" class="ink">adam: one per weight</text>
+  <line x1="360" y1="12" x2="360" y2="232" class="grid"/>
+  <g class="ln">
+    <ellipse cx="180" cy="135" rx="155" ry="82"/><ellipse cx="180" cy="135" rx="108" ry="54"/><ellipse cx="180" cy="135" rx="58" ry="27"/>
+    <ellipse cx="545" cy="135" rx="155" ry="82"/><ellipse cx="545" cy="135" rx="108" ry="54"/><ellipse cx="545" cy="135" rx="58" ry="27"/>
+  </g>
+  <polyline points="50,95 66,180 82,95 97,172 112,103 126,163 140,111 153,153 166,122 180,135" class="li"/>
+  <circle cx="50" cy="95" r="5" class="di"/><circle cx="180" cy="135" r="5" class="dg"/>
+  <path d="M415 95 C440 120 480 133 545 135" class="lg"/>
+  <circle cx="415" cy="95" r="5" class="di"/><circle cx="545" cy="135" r="5" class="dg"/>
+  <text x="180" y="244" font-size="13" text-anchor="middle" class="mut">bounces off the steep walls</text>
+  <text x="545" y="244" font-size="13" text-anchor="middle" class="mut">careful when steep, bold when flat</text>
+  <text x="360" y="264" font-size="12" text-anchor="middle" class="fnt">a sketch, not real training data</text>
+</svg>

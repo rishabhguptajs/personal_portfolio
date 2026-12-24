@@ -1,0 +1,12 @@
+<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="gk4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" class="arh"/></marker></defs>
+  <rect x="20" y="70" width="130" height="70" rx="12" class="bxi"/><text x="85" y="110" font-size="15" text-anchor="middle" class="ink">embeddings</text>
+  <line x1="150" y1="105" x2="184" y2="105" class="ln" marker-end="url(#gk4)"/>
+  <rect x="188" y="30" width="344" height="150" rx="14" class="bxd"/><text x="360" y="54" font-size="13" text-anchor="middle" class="mut">every layer in the middle</text>
+  <rect x="206" y="70" width="190" height="90" rx="12" class="bxg"/><text x="301" y="110" font-size="15" text-anchor="middle" class="ink">weight matrices</text><text x="301" y="131" font-size="13" text-anchor="middle" class="mut">attention and mlp</text>
+  <rect x="410" y="70" width="106" height="90" rx="12" class="bxi"/><text x="463" y="110" font-size="15" text-anchor="middle" class="ink">norms,</text><text x="463" y="130" font-size="15" text-anchor="middle" class="ink">biases</text>
+  <line x1="532" y1="105" x2="566" y2="105" class="ln" marker-end="url(#gk4)"/>
+  <rect x="570" y="70" width="130" height="70" rx="12" class="bxi"/><text x="635" y="110" font-size="15" text-anchor="middle" class="ink">output layer</text>
+  <rect x="240" y="200" width="16" height="16" rx="3" class="bxg"/><text x="264" y="213" font-size="14" class="grn">muon</text>
+  <rect x="380" y="200" width="16" height="16" rx="3" class="bxi"/><text x="404" y="213" font-size="14" class="ink">adamw</text>
+</svg>
