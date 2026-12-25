@@ -163,7 +163,8 @@ body {
 .k-hidden { display: none; }
 
 .k-wrapped {
-  display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 12px 22px 12px 14px;
+  display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px 12px 14px;
+  grid-column: 1 / -1; justify-self: start; margin-bottom: -16px;
   background: #f0b52b; color: #151515; font-weight: 700; text-decoration: none; transform: rotate(-1.5deg);
   filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, 0.22));
   clip-path: polygon(0 6%, 14% 0, 31% 5%, 52% 1%, 74% 6%, 100% 0, 99% 48%, 100% 95%, 80% 100%, 57% 95%, 33% 100%, 12% 95%, 1% 100%);
@@ -174,7 +175,8 @@ body {
   body { font-size: 15.5px; }
   .k-nav { font-size: 13px; padding-top: 12px; padding-bottom: 12px; }
   .k-nav div { gap: 10px; }
-  .k-hero { grid-template-columns: minmax(0, 1fr); padding-top: 48px; gap: 32px; }
+  .k-hero { grid-template-columns: minmax(0, 1fr); padding-top: 28px; gap: 32px; }
+  .k-wrapped { order: -2; justify-self: center; margin-bottom: 0; }
   .k-photo { order: -1; max-width: 220px; }
   .k-section { padding-top: 56px; }
   .k-title { font-size: 42px; }
