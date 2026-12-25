@@ -162,6 +162,14 @@ body {
 .k-form button:disabled { opacity: 0.6; }
 .k-hidden { display: none; }
 
+.k-wrapped {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 12px 22px 12px 14px;
+  background: #f0b52b; color: #151515; font-weight: 700; text-decoration: none; transform: rotate(-1.5deg);
+  filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, 0.22));
+  clip-path: polygon(0 6%, 14% 0, 31% 5%, 52% 1%, 74% 6%, 100% 0, 99% 48%, 100% 95%, 80% 100%, 57% 95%, 33% 100%, 12% 95%, 1% 100%);
+}
+.k-wrapped svg { width: 34px; height: 34px; flex: none; }
+.k-wrapped:hover, .k-wrapped:focus-visible { background: #ffd45f; transform: rotate(0deg); }
 @media (max-width: 760px) {
   body { font-size: 15.5px; }
   .k-nav { font-size: 13px; padding-top: 12px; padding-bottom: 12px; }
